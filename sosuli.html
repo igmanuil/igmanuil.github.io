@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Трактат о сосулях</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Prata&display=swap">
+<style>
+/* VOICE   playful winter long-read: warm jokes, calm reading text, one bold picture on top
+   IDEA    a roof eave at dusk: the page hangs icicles from its own top edge, and a calendar dial grows them toward March
+   PICTURE live icicle curtain drawn at real pixel size; dashed ghosts show their March length; the date slider grows them and starts the drip
+   COLOUR  dusk blue #0e3a57 bands, snow-white ground, ice cyan #8fd8f2, hot coral for heat and danger
+   TYPE    Prata (sharp didone, like frost on glass) for titles and figures; Golos Text for reading
+   LAYOUT  laptop: eave full width on top, title left and calendar card right; phone: title, eave, calendar; every section below gets its own drawing */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08161f);--ink:light-dark(#0b2233,#e4f1f6);--mute:light-dark(#4a6473,#9fb9c6);--line:light-dark(#d8e7ee,#22404f);--soft:light-dark(#eef7fb,#0f2431);--link:light-dark(#0f6d99,#8fd8f2);--edge:light-dark(#2a87b3,#8fd8f2);--snowF:light-dark(#f3f9fc,#eaf6fb);--roof:light-dark(#22323d,#3a5163);--wall:light-dark(#dfe9ef,#1b2e3a);--water:light-dark(#1f7fb3,#2f8fc4);--heat:light-dark(#d9432a,#ff6a4d);--heatSoft:light-dark(#fdece7,#24120e);--dusk:#0e3a57;--disp:"Prata",Georgia,"Times New Roman",serif;--text:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--text);overflow-x:clip}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.4vw,52px)}
+h2{font-size:clamp(26px,3.2vw,32px);margin-bottom:24px;max-width:26ch}
+h3{font-size:17px;font-weight:600;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 14px;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid var(--heat);outline-offset:3px;border-radius:6px}
+figure{margin:0}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.prose{max-width:66ch;hyphens:auto}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,64px);align-items:start}
+.two.flip{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.two.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stick{position:sticky;top:88px}
+.alt{background:var(--soft)}
+.cap{font-size:14px;line-height:1.45;color:var(--mute);margin:10px 0 0}
+.dg{display:block;width:100%;height:auto}
+.dg text{font:16px var(--text);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.dg text.in{fill:#fff;stroke:none;font-weight:600}
+.hero{display:flex;flex-direction:column;background:linear-gradient(180deg,#071f31 0%,var(--dusk) 55%,#155175 100%);color:#eef8fc}
+.hero-pic{position:relative;height:clamp(240px,34vw,400px)}
+.hero-pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;width:100%;max-width:calc(1240px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(8px,2vw,24px) max(5vw,16px) clamp(36px,5vw,64px)}
+.lede{margin:18px 0 0;color:#cfe6f1;max-width:52ch}
+.hero-ctrl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 20px 14px}
+.ctrl-k{display:block;font-size:14px;color:#b6d7e6}
+#dayOut{display:block;font:32px/1.15 var(--disp);color:#fff;margin:2px 0 4px}
+#day{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+#day::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#456f88,#8fd8f2 70%,#ff9a80)}
+#day::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#456f88,#8fd8f2 70%,#ff9a80)}
+#day::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:5px solid #1b6f98}
+#day::-moz-range-thumb{width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#fff;border:5px solid #1b6f98}
+.months{position:relative;height:20px;font-size:14px;color:#9cc4d8}
+.months span{position:absolute;top:0;left:calc(14px + (100% - 28px) * var(--p));transform:translateX(-50%);white-space:nowrap}
+.months span:first-child{transform:translateX(-14px)}
+.note{margin:12px 0 4px;min-height:3.2em}
+.fine{font-size:14px;color:#9cc4d8;margin:0}
+.drop{animation:drip 2.6s cubic-bezier(.55,0,1,.45) infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}12%{opacity:1}100%{transform:translateY(var(--f));opacity:0}}
+@media (prefers-reduced-motion:reduce){.drop{animation:none}}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:thin}
+.toc a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none}
+.toc a:hover{background:color-mix(in srgb,#8fd8f2 35%,var(--soft))}
+@media (min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.bubble{margin:0;background:var(--dusk);color:#eef8fc;border-radius:24px 24px 24px 6px;padding:20px 24px;font:32px/1.2 var(--disp);letter-spacing:-.01em;max-width:15ch}
+.pull blockquote{margin:0;font:32px/1.2 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.pull figcaption{margin-top:12px;font-size:14px;color:var(--mute)}
+.ingr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0 0 40px}
+.ingr li{background:var(--soft);border-radius:16px;padding:16px 18px 18px}
+.ingr svg{display:block;width:96px;height:72px;margin-bottom:10px}
+.ingr b{display:block;font-weight:600}
+.ingr span{display:block;font-size:14px;line-height:1.45;color:var(--mute)}
+.verdict{font:32px/1.2 var(--disp);letter-spacing:-.01em;max-width:32ch;margin:28px 0 12px;text-wrap:balance}
+.diag{max-width:440px;margin-inline:auto}
+.rip{max-width:340px;margin-inline:auto}
+.ripcap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;max-width:340px;margin-inline:auto}
+.attic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-bottom:36px}
+.attic figure{background:var(--bg);border-radius:16px;padding:16px 16px 12px}
+.units{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:16px 0 8px}
+.units i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.units i.on{background:var(--edge)}
+.units i.half{background:linear-gradient(90deg,var(--edge) 50%,var(--line) 50%)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--line);vertical-align:-1px;margin-right:6px}
+.sw.on{background:var(--edge)}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);list-style:none;padding:0;margin:8px 0 28px}
+.tl li{border-top:2px solid var(--ink);padding-top:16px;hyphens:auto}
+.yr{display:block;font:52px/1 var(--disp);letter-spacing:-.02em;margin-bottom:14px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0 36px}
+.figs p{margin:0}
+.figs b{display:block;font:clamp(36px,5vw,52px)/1 var(--disp);font-weight:400;letter-spacing:-.02em;color:var(--heat);white-space:nowrap}
+.figs span{display:block;font-size:14px;line-height:1.45;color:var(--mute);margin-top:10px;max-width:30ch}
+.memo{background:var(--heatSoft)}
+.memo ul{margin:0;padding-left:20px}
+.memo li{margin-bottom:12px}
+.safe{max-width:420px;margin-inline:auto}
+.safe figcaption{margin-top:14px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-bottom:36px}
+.word{display:block;font:32px/1.1 var(--disp);letter-spacing:-.01em}
+.gloss{display:block;font-size:14px;color:var(--mute);margin:6px 0 12px}
+.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0 0 20px}
+.langs li{background:var(--bg);border-radius:16px;padding:16px 18px 6px}
+.langs .word{font-size:clamp(24px,6vw,32px);overflow-wrap:anywhere}
+.langs p{font-size:14px;line-height:1.45;color:var(--mute);margin:0 0 12px}
+.kin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.kin article{hyphens:auto}
+.kin svg{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:16px}
+.steps{margin:0;padding-left:22px}
+.steps li{margin-bottom:12px}
+.setup{max-width:260px;margin-bottom:16px}
+.night{background:var(--dusk);color:#eef8fc}
+.night .two p{color:#d8ebf3}
+.maxims{list-style:none;padding:0;margin:28px 0 40px}
+.maxims li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);padding:22px 0;border-top:1px solid rgba(255,255,255,.2)}
+.maxims b{font:32px/1.1 var(--disp);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+.maxims p{margin:0;color:#d8ebf3}
+.src{columns:3 280px;column-gap:40px;font-size:14px;line-height:1.45}
+.src section{break-inside:avoid;margin-bottom:24px}
+.src h3{font-size:14px}
+.src ul{margin:0;padding-left:18px}
+.src li{margin-bottom:6px;overflow-wrap:anywhere}
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:24px max(5vw,16px) 40px}
+@media (max-width:900px){.ingr,.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.two,.two.flip,.two.even,.feat,.kin,.tl{grid-template-columns:minmax(0,1fr)}.stick{position:static}.maxims li{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero-row{display:contents}.hero-title{order:-1;padding:28px 16px 18px}.hero-ctrl{margin:16px 16px 32px}.figs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.attic{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="hero-pic" role="img" aria-label="Край крыши со снегом, с которого свисают сосули; пунктиром показано, какими они вырастут к марту"><svg id="sky" aria-hidden="true"></svg></div>
+<div class="hero-row">
+<div class="hero-title">
+<h1>Почему своих сосуль у нас ещё не выросло</h1>
+<p class="lede">Сосулька&nbsp;— дитя оттепели, а не мороза: ей нужны снег, тепло, холод и время. В начале декабря ей просто рано. Большой трактат о физике, истории, языках и философии сосуль.</p>
+</div>
+<div class="hero-ctrl">
+<label class="ctrl-k" for="day">Подвиньте календарь</label>
+<output id="dayOut" for="day">4 декабря</output>
+<input id="day" type="range" min="0" max="132" step="1" value="0" aria-describedby="dayNote">
+<div class="months" aria-hidden="true"><span style="--p:0">дек</span><span style="--p:.2121">янв</span><span style="--p:.4470">фев</span><span style="--p:.6591">мар</span><span style="--p:.8939">апр</span></div>
+<p class="note" id="dayNote">Солнце едва поднимается над крышами: сосулям пока не из чего расти.</p>
+<p class="fine">Условная иллюстрация, а не прогноз погоды.</p>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Разделы">
+<a href="#slovo">Слово «сосуля»</a><a href="#ottepel">Дитя оттепели</a><a href="#rost">Как растёт</a><a href="#sol">Колечки и соль</a><a href="#krysha">Диагноз крыше</a><a href="#lazer">Лом, лазер, СК</a><a href="#opasno">Не романтизируют</a><a href="#kultura">Детство и культура</a><a href="#yazyki">Другие языки</a><a href="#rodnya">Ледяная родня</a><a href="#svoya">Вырастить свою</a><a href="#filosofiya">Философия</a><a href="#istochniki">Источники</a>
+</nav>
+
+<main>
+<section class="band" aria-label="Вступление"><div class="wrap two flip">
+<figure><p class="bubble">Это потому что у нас сосуль таких своих ещё не выросло 😊</p><figcaption class="cap">Фраза, с которой всё началось</figcaption></figure>
+<div class="prose"><p>С чьими именно «такими» сосулями шло сравнение, я не знаю: начало разговора до меня не дошло. Но формулировка прекрасная, а просьба ответить «максимально длинно» звучит почти как вызов. Ниже большой зимний трактат о том, почему у одних сосули вырастают, а у других «ещё нет», и почему это «ещё»&nbsp;— очень честное слово.</p><p>Будут физика, Петербург с лазерами, исландская людоедка, подводная «сосулька смерти» и даже инструкция, как вырастить свою. Наливайте чай.</p></div>
+</div></section>
+
+<section class="band alt" id="slovo"><div class="wrap">
+<h2>«Сосуль»&nbsp;— слово законное, и у него богатая биография</h2>
+<div class="two">
+<div class="prose">
+<p>Начну с защиты вашего слова. «Сосуль»&nbsp;— это родительный падеж от «сосуля», а не небрежность. Известным на всю страну слово стало в 2010 году. Тогдашний губернатор Петербурга Валентина Матвиенко призвала учёных придумать, чем чистить крыши от сосулек, и сказала фразу, которая из-за «сосуль» мгновенно стала мемом. Сеть подняла её на смех: мол, «сосули»&nbsp;— какая-то местная выдумка, а не русское слово.</p>
+<p>А зря. Позже за «сосулю» вступились лингвисты Института лингвистических исследований РАН. По их словам, редкость слова ещё не делает его ошибкой, а привычная «сосулька» от «сосули» и произошла. Словарная биография у «сосули» солидная. Начинается она с Даля, у которого это слово означало именно висячую наледь, а продолжается в Большом академическом словаре и ряде орфографических.</p>
+<p>И да, корень у сосульки, как ни смешно, тот же, что у глагола «сосать». А когда-то «сосулями» и «сосульками» называли ещё и пряники. Так что ребёнок, облизывающий сосульку, в каком-то смысле просто следует этимологии 😊 Мама с этим не согласится и, как мы увидим ниже, будет права.</p>
+</div>
+<figure class="pull stick"><blockquote>«Сбивать сосули ломами это уже, извините меня, каменный век»</blockquote><figcaption>Валентина Матвиенко, губернатор Петербурга, 2010</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="ottepel"><div class="wrap">
+<h2>Сосуля&nbsp;— дитя оттепели, а не мороза</h2>
+<p class="prose">Многие думают, что сосульки рождает холод. Холод нужен, но это лишь половина рецепта. Сосулька&nbsp;— результат спора тепла и холода, и ингредиентов у неё четыре.</p>
+<ul class="ingr">
+<li><svg viewBox="0 0 96 72" aria-hidden="true"><path d="M4 54H92V62H4Z" fill="var(--roof)"/><path d="M6 54C6 40 18 34 30 37C36 24 56 20 66 30C78 27 90 36 90 54Z" fill="var(--snowF)" stroke="var(--edge)" stroke-width="2"/></svg><b>Запас воды</b><span>обычно снег на крыше</span></li>
+<li><svg viewBox="0 0 96 72" aria-hidden="true"><path d="M22 70V40L48 18L74 40V70Z" fill="var(--roof)"/><path d="M31 40L48 26L65 40Z" fill="var(--heat)"/><rect x="40" y="50" width="16" height="20" rx="2" fill="var(--soft)"/><path d="M38 14q5-4 0-9M48 12q5-4 0-9M58 14q5-4 0-9" stroke="var(--heat)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><b>Источник тепла</b><span>солнце или тепло, уходящее из дома, чтобы снег растаял</span></li>
+<li><svg viewBox="0 0 96 72" aria-hidden="true"><g transform="translate(48 36)" stroke="var(--edge)" stroke-width="3" stroke-linecap="round" fill="none"><path id="arm" d="M0 0V-30M0-19L-8-27M0-19L8-27M0-9L-6-15M0-9L6-15"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></svg><b>Холодный воздух</b><span>у края крыши, где талая вода снова замёрзнет</span></li>
+<li><svg viewBox="0 0 96 72" aria-hidden="true"><rect x="24" y="12" width="48" height="56" rx="6" fill="var(--snowF)" stroke="var(--edge)" stroke-width="2"/><path d="M24 30H72V18a6 6 0 0 0-6-6H30a6 6 0 0 0-6 6Z" fill="var(--edge)"/><path d="M36 6V18M60 6V18" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M34 42H62M34 51H62M34 60H52" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/></svg><b>Время</b><span>много дней, когда всё это повторяется</span></li>
+</ul>
+<div class="two even">
+<div class="prose">
+<p>Типичная колыбель сосульки&nbsp;— нависающий край, с которого течёт вода и успевает остыть настолько, чтобы замёрзнуть. Физик Стивен Моррис из Университета Торонто подчёркивает в своих лекциях, что большинство сосулек питается талой водой, которую рождает тепло, уходящее из зданий. Лишь некоторые растут у водопадов или на скалах, где сочится вода. Эта мысль ещё пригодится, когда дойдём до крыш.</p>
+<p><b>В лютый мороз сосули почти не растут.</b> Снегу не с чего таять, а если где-то и подтечёт, вода замёрзнет, не успев добежать до края. Самые роскошные сосули появляются не в самые холодные дни, а когда днём пригревает, а ночью подмораживает.</p>
+<p><b>Сосули любят солнечную сторону.</b> В конце зимы на южных скатах их заметно больше, чем на северных: солнце днём подтапливает снег, а холодный воздух у карниза замораживает капель.</p>
+<p><b>Длину сосули ограничивает её «ручеёк».</b> Если вода поступает с постоянной скоростью, рост в длину рано или поздно останавливается. Весь приток замерзает на боках, и кончику уже нечего ни заморозить, ни уронить. Для «таких» сосуль нужна не просто зима, а обильный и долгий приток талой воды.</p>
+</div>
+<div class="prose">
+<h3>И главное&nbsp;— календарь</h3>
+<p>Сейчас начало декабря: солнце низко, дни почти самые короткие, «топлива» у сосулек мало. В русской традиции сосулька вообще скорее весенний персонаж. В пришвинских «Временах года» весна идёт ступенями: сначала «весна света», потом «весна воды», и сосули как раз главные герои этого перехода. Сам рассказ «Весна света»&nbsp;— о прогулке по Москве в самом конце зимы.</p>
+<p>В народном календаре март звали «протальником», и об этом есть присказка: «Февраль силён метелью, а март&nbsp;— капелью». 13 марта был день Василия Капельника, в честь преподобного Василия Исповедника, жившего в VIII веке. Поговорка обещала: «Придёт батюшка Василий Капельник&nbsp;— и зима заплачет». «Капельником» в старину называли и саму сосульку. А ещё верили, что чем дольше смотришь на сосульки, тем быстрее тает снег и приходит весна.</p>
+<p class="verdict">Не «у нас не растут», а «у нас ещё не сезон»: в декабре сосули только приглядываются к крышам.</p>
+<p>Так что и физика, и фольклор на вашей стороне: «ещё не выросло»&nbsp;— совершенно точная формулировка.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="rost"><div class="wrap">
+<h2>Как на самом деле растёт сосулька</h2>
+<div class="two">
+<div class="prose">
+<p>Кажется, всё просто: капнуло&nbsp;— замёрзло. На деле это тонкая инженерия, которую физики изучают уже больше полувека. Впервые кончик в виде трубочки, полной воды, описали Хатакеяма и Немото в 1958 году, а наблюдения Гира в 1981-м показали, что у растущей сосульки кончик всегда такой. Теорию «полого кончика»&nbsp;— тонкой ледяной трубки с водой внутри&nbsp;— в 1988 году сформулировал финский исследователь Лассе Макконен.</p>
+<p>По растущей сосульке всё время стекает тончайшая плёнка воды, обычно толщиной от 40 до 100 микрон, примерно как человеческий волос. Сосулька теплее окружающего воздуха, поэтому воздух вдоль неё поднимается слабым потоком. Он забирает тепло у водяной плёнки, часть воды замерзает, и сосулька становится и толще, и длиннее. Получается, сосулька сама себе устраивает маленькую вытяжку.</p>
+<p>Но самое удивительное&nbsp;— кончик. Внутри растущего кончика жидкая вода, а снаружи её обнимает тончайшая ледяная трубочка. Сосулька удлиняется, как соломинка, которую всё время наращивают снизу. Капля на кончике всегда одного размера, около 5 миллиметров в диаметре, при любых условиях. А в длину сосулька обычно растёт в 20–60 раз быстрее, чем в толщину.</p>
+<p>Выходит удивительная вещь: какой бы огромной ни была сосуля, её рабочий инструмент&nbsp;— всё та же пятимиллиметровая капля. Это пригодится в философской части.</p>
+<p>Физики различают три способа, которыми растёт сосулька: кончик растёт за счёт висящей капли, бока&nbsp;— за счёт стекающей плёнки, а внутренний канал потом зарастает льдом. Если распилить сосульку поперёк, пузырьки воздуха будут только в самой середине, вдоль оси. Это и есть след зарастающего канала.</p>
+<h3>Одна кривая на сосульку и сталактит</h3>
+<p>Форму «идеальной капающей сосульки» вывели математически в 2006 году. Статья Мартина Шорта, Джеймса Бейгентса и Рэймонда Голдстейна вышла в августовском номере журнала Physics of Fluids. В их формуле нет ни одного параметра, который пришлось бы подгонять, и при этом она отлично совпала с настоящими сосульками. Самое неожиданное: вдали от кончика сосулька и пещерный сталактит описываются одним и тем же математическим законом. Природа приходит к одной форме разными путями: сосульку лепят отвод тепла и поднимающийся воздух, а сталактит&nbsp;— выход углекислого газа из воды. Ледяная морковка и каменная морковка&nbsp;— сёстры по геометрии, хотя по физике даже не родственницы.</p>
+</div>
+<figure class="diag stick">
+<svg class="dg" viewBox="0 0 440 600" role="img" aria-labelledby="anaT">
+<title id="anaT">Растущая сосулька: снаружи плёнка воды, вдоль неё поднимается воздух; под лупой кончик&nbsp;— ледяная трубочка с водой внутри и капля</title>
+<defs>
+<linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#f6fdff"/><stop offset=".5" stop-color="#c6ebfa"/><stop offset="1" stop-color="#7cc4e4"/></linearGradient>
+<clipPath id="zc"><circle cx="300" cy="470" r="100"/></clipPath>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--mute)"/></marker>
+</defs>
+<rect x="0" y="24" width="440" height="16" fill="var(--roof)"/>
+<path d="M0 0H440V22Q420 32 400 22Q380 30 360 22Q340 31 320 22Q300 30 280 22Q260 32 240 22Q220 30 200 22Q180 31 160 22Q140 30 120 22Q100 32 80 22Q60 30 40 22Q20 31 0 22Z" fill="var(--snowF)" stroke="var(--edge)" stroke-width="1.5"/>
+<path d="M80 40C94 170 114 280 122 380C130 280 146 170 160 40Z" fill="url(#ag)" stroke="var(--water)" stroke-width="4" stroke-opacity=".5"/>
+<path d="M98 46Q104 200 119 350" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/>
+<path d="M66 218H98" stroke="var(--mute)" stroke-width="1.2"/>
+<text x="8" y="212">плёнка</text><text x="8" y="231">воды</text>
+<path d="M176 330C170 270 168 210 172 152" stroke="var(--mute)" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<path d="M196 300C190 240 190 180 194 122" stroke="var(--mute)" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<text x="206" y="110">воздух</text><text x="206" y="129">поднимается</text>
+<circle cx="122" cy="372" r="16" fill="none" stroke="var(--mute)" stroke-width="1.2"/>
+<path d="M135 363L206 436M127 387L213 520" stroke="var(--mute)" stroke-width="1.2"/>
+<circle cx="300" cy="470" r="100" fill="var(--bg)" stroke="var(--edge)" stroke-width="2"/>
+<g clip-path="url(#zc)">
+<rect x="255" y="360" width="90" height="146" fill="#cfeefb" stroke="#7fc0dd"/>
+<rect x="267" y="360" width="66" height="142" fill="var(--water)"/>
+<circle cx="300" cy="530" r="34" fill="var(--water)"/>
+<path d="M283 512q-9 12-4 28" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+</g>
+<text x="300" y="452" text-anchor="middle" class="in">вода</text>
+<text x="352" y="436">лёд</text>
+<path d="M162 562L266 540" stroke="var(--mute)" stroke-width="1.2"/>
+<text x="112" y="568">капля</text>
+</svg>
+<figcaption class="cap">Растущая сосулька в разрезе, справа её кончик под лупой. Пропорции условные.</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section class="band" id="sol"><div class="wrap">
+<h2>Колечки, щепотка соли и неразгаданная загадка</h2>
+<div class="two flip">
+<figure class="stick">
+<svg id="rip" class="dg rip" viewBox="0 0 320 340" role="img" aria-label="Две сосульки: слева гладкая и прозрачная, справа с колечками и мутноватая">
+<defs>
+<linearGradient id="rg1" x1="0" x2="1"><stop offset="0" stop-color="#f7fdff"/><stop offset=".5" stop-color="#bfe8f8"/><stop offset="1" stop-color="#6fbde0"/></linearGradient>
+<linearGradient id="rg2" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e3eef3"/><stop offset="1" stop-color="#b3cbd6"/></linearGradient>
+</defs>
+<rect x="0" y="16" width="320" height="14" fill="var(--roof)"/>
+<path d="M0 0H320V14Q300 22 280 14Q260 21 240 14Q220 22 200 14Q180 21 160 14Q140 22 120 14Q100 21 80 14Q60 22 40 14Q20 21 0 14Z" fill="var(--snowF)" stroke="var(--edge)" stroke-width="1.2"/>
+</svg>
+<figcaption class="ripcap cap"><span>Дистиллированная вода</span><span>Вода с крупицей соли</span></figcaption>
+</figure>
+<div class="prose">
+<p>Присмотритесь к большой сосуле: часто она не гладкая, а будто собрана из ледяных колечек. У природных сосулек расстояние между соседними колечками почти всегда около сантиметра, и оно не меняется, как бы ни менялись условия роста.</p>
+<p>Ведущие теории предсказывали, что вода может быть сколь угодно чистой, а колечки всё равно появятся. Опровергли это Энтони Чен и Стивен Моррис из Университета Торонто. Из чистой воды у них выходили совершенно гладкие сосульки, а волнистыми получались только сосульки из воды с растворёнными солями, хотя бы с крупицей обычной поваренной соли. Соли понадобилось совсем немного, хватало и крошечных доз. А узор ещё и не стоит на месте: при слабой солёности он медленно ползёт вверх, на миллиметры в час.</p>
+<p>Сосульки из обычной водопроводной воды Торонто получались с очень отчётливыми колечками. Поэтому уличные сосули почти всегда в этом смысле «солёные»: талая вода с крыши собирает пыль, соли и всё, что там лежало. Примесь видна и на глаз: лёд с ней мутнее, а из чистой воды прозрачнее. А вот почему растворённая соль даёт колечки, физики до сих пор объяснить не могут.</p>
+<p>Мне в этой истории нравится мораль. Идеально чистая вода даёт гладкую, правильную и довольно скучную сосульку. Характер, узор, «рёбра» ей придаёт щепотка примесей. Совершенство&nbsp;— гладкое, а красота&nbsp;— с солью.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="krysha"><div class="wrap">
+<h2>«Такие» сосули&nbsp;— часто диагноз крыше</h2>
+<p class="prose">Теперь о неприятном для гордых владельцев гигантских сосуль. Помните мысль Морриса про тепло, уходящее из зданий? Вот она и есть ключ.</p>
+<div class="attic">
+<figure>
+<svg class="dg" viewBox="0 0 300 230" role="img" aria-label="Дом с тёплым чердаком: тонкий подтаявший снег на крыше и длинные сосули у карнизов">
+<defs>
+<radialGradient id="hot" cx=".5" cy=".8" r=".75"><stop offset="0" stop-color="#ffa48c"/><stop offset="1" stop-color="#d9432a"/></radialGradient>
+<linearGradient id="ig2" x1="0" x2="1"><stop offset="0" stop-color="#f4fcff"/><stop offset=".5" stop-color="#c4ebfa"/><stop offset="1" stop-color="#78c3e3"/></linearGradient>
+</defs>
+<path d="M0 222H300" stroke="var(--line)" stroke-width="2"/>
+<rect x="62" y="122" width="176" height="100" fill="var(--wall)"/>
+<rect x="132" y="150" width="36" height="42" rx="3" fill="#ffb199"/>
+<path d="M70 122L150 60L230 122Z" fill="url(#hot)"/>
+<path d="M120 114q6-8 0-16q-6-8 0-16M150 110q6-8 0-16q-6-8 0-16M180 114q6-8 0-16q-6-8 0-16" stroke="#fff" stroke-width="2" fill="none" opacity=".85" stroke-linecap="round"/>
+<path d="M36 128L150 40L264 128L254 132L150 52L46 132Z" fill="var(--roof)"/>
+<rect x="28" y="126" width="32" height="8" fill="var(--roof)"/><rect x="240" y="126" width="32" height="8" fill="var(--roof)"/>
+<path d="M36 128L150 40L264 128L268 123L150 32L32 123Z" fill="var(--snowF)" stroke="var(--edge)" stroke-width="1"/>
+<path d="M32 134l4 34l4-34ZM42 134l3 48l3-48ZM52 134l2.5 26l2.5-26ZM244 134l3 40l3-40ZM254 134l4 54l4-54ZM264 134l3 30l3-30Z" fill="url(#ig2)" stroke="var(--edge)" stroke-width=".8"/>
+</svg>
+<figcaption class="cap">Тёплый чердак: снег подтаивает снизу, у карнизов длинные сосули</figcaption>
+</figure>
+<figure>
+<svg class="dg" viewBox="0 0 300 230" role="img" aria-label="Дом с холодным проветриваемым чердаком и утеплённым перекрытием: снег лежит толстым ровным слоем, сосулей нет">
+<defs><pattern id="wool" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="var(--edge)" stroke-width="1.4"/></pattern></defs>
+<path d="M0 222H300" stroke="var(--line)" stroke-width="2"/>
+<rect x="62" y="122" width="176" height="100" fill="var(--wall)"/>
+<rect x="132" y="150" width="36" height="42" rx="3" fill="#ffb199"/>
+<path d="M70 122L150 60L230 122Z" fill="var(--soft)"/>
+<rect x="70" y="109" width="160" height="13" fill="var(--snowF)"/>
+<rect x="70" y="109" width="160" height="13" fill="url(#wool)"/>
+<path d="M140 80H160M140 86H160M140 92H160" stroke="var(--ink)" stroke-width="2"/>
+<path d="M36 128L150 40L264 128L254 132L150 52L46 132Z" fill="var(--roof)"/>
+<rect x="28" y="126" width="32" height="8" fill="var(--roof)"/><rect x="240" y="126" width="32" height="8" fill="var(--roof)"/>
+<path d="M36 128L150 40L264 128L274 115L150 20L26 115Z" fill="var(--snowF)" stroke="var(--edge)" stroke-width="1"/>
+</svg>
+<figcaption class="cap">Холодный чердак: утеплённое перекрытие и продух, снег лежит ровно</figcaption>
+</figure>
+</div>
+<div class="two even">
+<div class="prose">
+<p>Механизм простой. Зимой на крыше лежит снег. Если чердак тёплый (плохо утеплено перекрытие, через чердак идут трубы отопления, где-то щели), крыша подогревается снизу, и снег подтаивает даже в мороз. Талая вода стекает к краю. А край крыши нависает над улицей, его ничто не греет, там холодно. Там вода и замерзает. Капля за каплей, ночь за ночью.</p>
+<p>Получается, огромная сосуля&nbsp;— это застывшие деньги за отопление, утёкшие через крышу. По ней можно бесплатно читать теплопотери: чем длиннее сосули над каким-то участком, тем больше там уходит тепла. Правильная «холодная» крыша, с хорошо утеплённым перекрытием и проветриваемым чердаком, где почти так же холодно, как на улице, обрастает сосулями гораздо меньше. Поэтому над новыми, хорошо утеплёнными домами их обычно меньше, а над старыми больше. Помогают и греющие кабели в водостоках.</p>
+</div>
+<div class="prose">
+<h3>Петербург&nbsp;— идеальная теплица для сосуль</h3>
+<p>Петербургские СМИ объясняют это и погодой (частыми перепадами температуры при сырости), и самой застройкой: выступающими фасадами и мощными водостоками, над которыми лёд копится охотнее всего. Добавьте огромный старый фонд и бесчисленные крыши. Радио Свобода однажды всё подсчитало: домов в городе больше 48 тысяч, а очищали, по официальным данным, около 1500 крыш в сутки.</p>
+<div id="units" class="units" role="img" aria-label="48 клеток по тысяче домов; закрашено десять с половиной: столько крыш успевают очистить за неделю"></div>
+<p class="cap"><span class="sw on"></span>очередь дошла за неделю&nbsp;&nbsp; <span class="sw"></span>ждут и обрастают льдом. Одна клетка&nbsp;— тысяча домов.</p>
+<p style="margin-top:14px">Значит, за неделю чистят чуть больше пятой части крыш, а на всех остальных лёд тем временем продолжает расти. Математика сурова: сосули растут быстрее, чем их сбивают.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lazer"><div class="wrap">
+<h2>От лома к лазеру, от лазера&nbsp;— к следователям</h2>
+<p class="prose">Борьба с сосулями в России&nbsp;— отдельный жанр. После той самой фразы про каменный век события развивались так.</p>
+<ol class="tl">
+<li><span class="yr">2010</span><p>Призыв губернатора прозвучал на совещании в начале февраля, и в пример инновации там привели лазер. Государственный океанографический институт ответил гораздо приземлённее: давайте переделаем крыши так, чтобы сосулям просто не на чем было расти. По сути, лечить не сосулю, а крышу. До лазеров дело так и не дошло.</p></li>
+<li><span class="yr">2020</span><p>Десять лет спустя, осенью, за дело взялись нанотехнологии: «Роснано» во главе с Анатолием Чубайсом объявило, что будет испытывать разработки против образования сосулек.</p></li>
+<li><span class="yr">2025</span><p>В январе сосули добрались до Следственного комитета: прошли обыски по уголовному делу о падении льда с петербургских крыш на людей.</p></li>
+</ol>
+<p class="prose">Путь у темы впечатляющий: от лома к лазеру, от лазера к нанотехнологиям, от нанотехнологий к следователям.</p>
+</div></section>
+
+<section class="band alt" id="opasno"><div class="wrap">
+<h2>Почему в России большие сосули не романтизируют</h2>
+<p class="prose">Всё это было бы смешно, если бы не было так опасно. Ледяная глыба, сорвавшаяся с высоты нескольких этажей,&nbsp;— уже не украшение, а снаряд.</p>
+<div class="figs">
+<p><b>525+</b><span>человек пострадали в Петербурге только за новогодние праздники 2009–2010 годов: кто-то падал на неубранных тротуарах, кого-то задели сосульки</span></p>
+<p><b>10&nbsp;000+</b><span>мест в городе, где тогда нужно было сбивать лёд</span></p>
+<p><b>5&nbsp;000+</b><span>из них пришлось огородить</span></p>
+</div>
+<div class="two even">
+<p>Следующая зима оказалась страшнее. В январе 2011 года на проспекте Стачек погиб шестилетний мальчик: лёд упал на него с крыши пятиэтажного дома, когда он шёл в поликлинику. За ту зиму это был уже второй погибший ребёнок. По данным медиков, покалеченных взрослых были сотни, а погибших не меньше трёх. Среди пострадавших были и полугодовалый малыш в коляске, и 97-летний человек.</p>
+<p>Один автор Радио Свобода рассказывал, что у них дома уже вторую зиму каждое утро напоминают детям: на улице обязательно смотрите вверх. Это не противоречит советам МЧС ниже: смотреть вверх нужно заранее, чтобы обходить опасные места. А вот если сверху уже загрохотало, задирать голову поздно.</p>
+</div>
+</div></section>
+
+<section class="band memo" aria-label="Памятка"><div class="wrap two">
+<div class="prose">
+<h2>Короткая памятка на случай, если ваши сосули всё-таки вырастут</h2>
+<ul>
+<li>Самые опасные места, по словам МЧС,&nbsp;— над водостоками: там сосульки появляются чаще всего.</li>
+<li>Если сверху раздался подозрительный шум, нужно действовать вопреки инстинкту: не останавливаться, не смотреть вверх, не убегать от здания, а прижаться к стене под козырёк крыши.</li>
+<li>Наушники в оттепель лучше снять, иначе можно не услышать, как с крыши съезжает снег.</li>
+<li>Машину под карнизом с сосулями тоже лучше не оставлять.</li>
+</ul>
+</div>
+<figure class="safe">
+<svg class="dg" viewBox="0 0 360 280" role="img" aria-label="Схема: сосули висят на краю карниза и падают отвесно, снег с крыши отлетает от дома; безопаснее всего у самой стены, под козырьком">
+<defs><linearGradient id="ig3" x1="0" x2="1"><stop offset="0" stop-color="#f4fcff"/><stop offset=".5" stop-color="#c4ebfa"/><stop offset="1" stop-color="#78c3e3"/></linearGradient></defs>
+<rect x="110" y="236" width="180" height="10" fill="var(--heat)"/>
+<rect x="70" y="236" width="40" height="10" fill="var(--edge)"/>
+<path d="M0 236H360" stroke="var(--ink)" stroke-width="2"/>
+<rect x="20" y="70" width="50" height="166" fill="var(--wall)" stroke="var(--line)"/>
+<rect x="32" y="100" width="26" height="34" fill="var(--bg)" stroke="var(--line)"/>
+<path d="M0 40L150 66L150 78L0 52Z" fill="var(--roof)"/>
+<path d="M0 26L150 52L152 66L0 40Z" fill="var(--snowF)" stroke="var(--edge)" stroke-width="1"/>
+<path d="M132 76l3 26l3-26ZM141 77l3.5 34l3.5-34Z" fill="url(#ig3)" stroke="var(--edge)" stroke-width=".8"/>
+<path d="M145 118V228" stroke="var(--heat)" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M141 150l4 22l4-22Z" fill="url(#ig3)" stroke="var(--edge)" stroke-width=".8"/>
+<path d="M152 60C200 70 236 130 258 226" stroke="var(--heat)" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<circle cx="84" cy="176" r="9" fill="var(--ink)"/>
+<rect x="76" y="188" width="16" height="30" rx="6" fill="var(--ink)"/>
+<path d="M80 218V234M88 218V234" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<text x="90" y="268" text-anchor="middle">безопасно</text>
+<text x="200" y="268" text-anchor="middle">опасно</text>
+</svg>
+<figcaption>Почему именно к стене? Сосули висят на краю карниза, а он выступает за стену. Снег, съезжая со ската, ещё и отлетает от дома. Поэтому у самой стены, под козырьком, безопаснее всего.</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="kultura"><div class="wrap">
+<h2>Сосулька в детстве и в культуре</h2>
+<div class="two even">
+<div class="prose">
+<p>Теперь о хорошем. Сосулька&nbsp;— один из главных героев зимнего детства. Кто не отламывал её с низкого карниза гаража, не пробовал на вкус и не слышал в ответ: «Выплюнь немедленно, это не леденец!» Мама права, хоть этимология и на вашей стороне: талая вода собирает всё, что лежало на крыше,&nbsp;— пыль, сажу, ржавчину, птичьи «подарки» и те самые соли, из-за которых у сосули колечки.</p>
+<p>В языке сосулька живёт своей жизнью: «волосы сосульками»&nbsp;— про мокрые слипшиеся пряди, «замёрз как сосулька»&nbsp;— понятно про что. У английского слова icicle в словаре Merriam-Webster есть ещё два значения: эмоционально холодный человек и полоска фольги для украшения ёлки. Почти как наши стеклянные сосульки на ёлке, которые многие до сих пор бережно достают из коробки с ватой.</p>
+</div>
+<div class="prose">
+<p>Академический словарь русского языка определяет сосульку как застывшую при стекании жидкость, заострённую книзу, и в пример приводит строчку из Пришвина, из «Славны бубны». А у самого Пришвина есть целый цикл коротких философских зарисовок о природе&nbsp;— «Лесная капель», 1940 год.</p>
+<p>Есть у сосульки и литературная сестра&nbsp;— Снегурочка: обе рождаются из холода и обе гибнут от солнца. Старую детскую загадку про ту, что растёт макушкой вниз и плачет от солнца, отгадывают с полуслова. А кто в детстве не водил палкой по ряду сосулек, как по ксилофону? Норвежский музыкант Терье Исунгсет, между прочим, сделал из этого профессию: он играет на инструментах, вырезанных изо льда.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="yazyki"><div class="wrap">
+<h2>Сосулька на других языках, и почему английское слово&nbsp;— тавтология</h2>
+<div class="feat">
+<div class="prose"><span class="word" lang="en">icicle</span><span class="gloss">английский, буквально «ледяная сосулька»</span><p>Слово сложилось из is («лёд») и среднеанглийского ikel, который уже сам по себе значил «сосулька». Это ikel происходит от древнеанглийского gicel и через прагерманский язык родственно древнескандинавскому jökull&nbsp;— «сосулька, лёд, ледник». Тот самый jökull, что сидит в названиях исландских ледников вроде Ватнайёкюдля. Около 1000 года один средневековый книжник пояснил латинское stiria («сосулька») как ises gicel, то есть по сути «сосулька изо льда». А в йоркширском диалекте до сих пор есть словечко ickle. Тысячу лет англичане называют сосульку «ледяной сосулькой», и никто не жалуется.</p></div>
+<div class="prose"><span class="word" lang="is">grýlukerti</span><span class="gloss">исландский, «свечи Грилы»</span><p>Kerti значит «свеча». Грила&nbsp;— страшная великанша из рождественского фольклора. Сначала так называли сталактиты в пещерах, а потом, по сходству, и сосульки. Тринадцать проказников, Йольских парней,&nbsp;— её сыновья, а непослушных детей, если верить преданию, она попросту ест. Так что под исландскими карнизами висят не просто сосули, а свечи людоедки. На этом фоне наше «Осторожно, сосульки!» звучит почти ласково.</p></div>
+</div>
+<ul class="langs">
+<li><span class="word" lang="uk">бурулька</span><span class="gloss">украинский</span><p>В говорах ещё «мерзляк», «висуля», «висулька» и «копень». «Висуля», по-моему, чудесно, прямо по делу.</p></li>
+<li><span class="word" lang="de">Eiszapfen</span><span class="gloss">немецкий</span><p>Zapfen&nbsp;— то же слово, что в Tannenzapfen, «еловая шишка»: выходит «ледяная шишка».</p></li>
+<li><span class="word" lang="fi">jääpuikko</span><span class="gloss">финский</span><p>«Ледяная палочка».</p></li>
+<li><span class="word" lang="it">ghiacciolo</span><span class="gloss">итальянский</span><p>Так же называют фруктовый лёд на палочке: итальянским детям лизать «сосульку» разрешено вполне официально.</p></li>
+<li><span class="word" lang="ja">つらら</span><span class="gloss">японский, читается «цурара»</span></li>
+<li><span class="word" lang="es">carámbano</span><span class="gloss">испанский</span></li>
+<li><span class="word" lang="pl">sopel</span><span class="gloss">польский</span></li>
+<li><span class="word" lang="cs">rampouch</span><span class="gloss">чешский</span></li>
+</ul>
+<p class="prose">У каждого языка свои сосули.</p>
+</div></section>
+
+<section class="band" id="rodnya"><div class="wrap">
+<h2>Ледяная родня: если своих пока нет</h2>
+<p class="prose">Раз ваши ещё не выросли, познакомлю вас с их дальними родственниками. Некоторые гораздо эффектнее.</p>
+<div class="kin">
+<article>
+<svg viewBox="0 0 240 150" role="img" aria-label="Камень на берегу Байкала, обросший ледяными наплесками с бахромой сосулек"><rect width="240" height="150" fill="#d6e9f2"/><path d="M22 118C26 84 50 58 92 48C132 38 180 50 202 80C212 94 216 108 216 118Z" fill="#4f5d66"/><path d="M60 62C80 50 112 44 140 48" stroke="#6b7a83" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 100C34 90 46 84 60 86C72 78 90 82 104 76C120 70 138 78 152 72C168 66 190 74 204 88C210 94 212 98 212 100L206 100L203 113L199 100L188 100L184 116L180 100L170 100L166 111L162 100L130 100L126 115L122 100L92 100L88 113L84 100L62 100L58 110L54 100L36 100L33 108L30 100Z" fill="#f4fafd" stroke="#7fc0dd" stroke-width="1.2"/><ellipse cx="118" cy="60" rx="9" ry="4" fill="#f4fafd" stroke="#7fc0dd"/><ellipse cx="160" cy="62" rx="6" ry="3" fill="#f4fafd" stroke="#7fc0dd"/><rect y="114" width="240" height="36" fill="#174a67"/><path d="M0 124q15-6 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#8fd8f2" stroke-width="2" fill="none" opacity=".6"/></svg>
+<h3>Байкальские сокуи</h3>
+<p>Сокуи появляются в первые заморозки на отмелях, где вода быстро остывает. В ветер и метель они растут ещё быстрее, и берега покрываются мутным пористым льдом. Делает их сам Байкал из брызг волн, которые замерзают на камнях. Недаром сокуи называют байкальскими сосульками. Ещё их называют наплесками.</p>
+<p>В шторм они могут вырасти до десяти метров, а внутри иногда образуются настоящие ледяные гроты. И появляются они раньше многих других байкальских льдов: их видно уже осенью. Вот кому не приходится говорить «ещё не выросло»: Байкал сам приносит им воду волнами.</p>
+</article>
+<article>
+<svg viewBox="0 0 240 150" role="img" aria-label="Под морским льдом вниз тянется ледяная трубка; у дна лёд расползается и замораживает морскую звезду"><rect width="240" height="150" fill="#0f3a55"/><rect y="132" width="240" height="18" fill="#2f3f49"/><path d="M0 0H240V22Q220 28 200 22T160 22T120 22T80 22T40 22T0 22Z" fill="#eaf6fb"/><path d="M112 24C114 70 118 100 120 132H128C127 100 128 70 130 24Z" fill="#cdeefb" stroke="#8fd8f2" stroke-width="1"/><path d="M124 132L70 136M124 132L174 137M96 134L84 128M150 135L162 128M124 132L104 141M124 132L146 142" stroke="#eaf6fb" stroke-width="2" stroke-linecap="round"/><path d="M182 130L184.1 135.2L189.6 135.5L185.3 139.1L186.7 144.5L182 141.5L177.3 144.5L178.7 139.1L174.4 135.5L179.9 135.2Z" fill="#ff6a4d"/></svg>
+<h3>Бриникл&nbsp;— «ледяной палец смерти»</h3>
+<p>Всё начинается с рассола, который вытесняется из морского льда. Он намного холоднее нуля и тяжелее окружающей воды, поэтому опускается вниз, и вода вокруг него замерзает. Так под льдом вырастает ледяная трубка-сосулька. Если на мелководье она дотягивается до дна, ледяной сверхсолёный рассол растекается по грунту, и всё живое на его пути замерзает и гибнет. Морские звёзды и ежи оказываются буквально вмурованы в лёд.</p>
+<p>Впервые этот процесс сняли на камеру в 2011 году для сериала BBC «Замёрзшая планета». Это сделали операторы Хью Миллер и Даг Андерсон, которые ныряли под лёд у острова Литл-Разорбэк в Антарктиде. А потом у «пальца смерти» появилась и противоположная репутация: учёные под руководством Джулиана Картрайта из Гранадского университета считают, что в бриниклах могли сложиться условия для зарождения жизни. Сосулька, которая убивает, и, возможно, сосулька, с которой всё началось.</p>
+</article>
+<article>
+<svg viewBox="0 0 240 150" role="img" aria-label="Кубик льда, из которого вверх торчит тонкий ледяной шип"><rect width="240" height="150" fill="var(--soft)"/><path d="M60 82L120 58L180 82L120 106Z" fill="#e9f8fe" stroke="#6fb8da" stroke-width="1.2"/><path d="M60 82L120 106V146L60 122Z" fill="#bfe6f6" stroke="#6fb8da" stroke-width="1.2"/><path d="M120 106L180 82V122L120 146Z" fill="#8fcfe9" stroke="#6fb8da" stroke-width="1.2"/><path d="M116 84L128 80L150 14L144 12Z" fill="#d7f2fc" stroke="#5aa9cf" stroke-width="1.2"/><ellipse cx="147" cy="13" rx="4" ry="2" fill="#fff" stroke="#5aa9cf"/></svg>
+<h3>Ледяные шипы&nbsp;— сосульки, растущие вверх</h3>
+<p>В формочке для льда поверхность каждого кубика замерзает от краёв к середине, пока не остаётся крошечное окошко открытой воды. Замерзая, лёд расширяется, давит на оставшуюся воду и выдавливает её через это окошко. Вода застывает по краю, и над кубиком начинает расти трубочка. Рост прекращается, когда кончается жидкая вода или трубочка перемерзает. Самый высокий шип, который видел физик Кеннет Либбрехт в обычной формочке, был длиной 56 миллиметров.</p>
+<p>Либбрехт из Калтеха изучал шипы в 2003 году и выяснил, что лучше всего они растут около −7&nbsp;°C, а в более сильный мороз не растут вовсе. В идеальных условиях шип появляется примерно у половины кубиков. Весь секрет в дистиллированной воде: из водопроводной шипы почти не получаются. И самое забавное: совсем чуть-чуть соли, и шипов уже не будет. Сравните с сосульками: им крупица соли дарит колечки, а шипы убивает. Одна и та же соль для одной ледяной формы&nbsp;— узор, для другой&nbsp;— приговор.</p>
+</article>
+<article>
+<svg viewBox="0 0 240 150" role="img" aria-label="Гнилая ветка, обросшая тонкими кудрявыми ледяными волосками"><rect width="240" height="150" fill="#1d2b31"/><g id="hairs" stroke="#f2fbff" stroke-width=".8" fill="none" stroke-linecap="round"></g><rect x="14" y="104" width="212" height="30" rx="15" fill="#6a4a32"/><path d="M30 114H90M110 122H170M60 126H118M180 113H210" stroke="#4d3423" stroke-width="2" stroke-linecap="round"/></svg>
+<h3>Волосяной лёд&nbsp;— сосулька, которую выращивает гриб</h3>
+<p>На сырых гниющих ветках при лёгком морозце, чуть ниже нуля, иногда вырастает «шевелюра» из тончайших ледяных волосков, иногда до 10 сантиметров длиной. Связь с грибом заподозрили ещё в 1918 году: на древесине с ледяными «волосами» нашли белёсый налёт, похожий на паутину, и оказалось, что это грибница. Первым из учёных этим явлением занялся Вегенер, тот самый Альфред Вегенер, автор теории дрейфа континентов.</p>
+<p>Окончательный ответ нашли только в 2015 году немецкие и швейцарские учёные: всё дело в грибе Exidiopsis effusa. Если убить его фунгицидом или горячей водой, волосы больше не растут, а на древесине без живого гриба образуется только обычная ледяная корка. Похоже, гриб выделяет вещество, которое не даёт мелким кристалликам льда сливаться в крупные, и поэтому хрупкие волоски сохраняют форму. Антифриз наоборот: не мешает замёрзнуть, а помогает застыть красиво.</p>
+</article>
+</div>
+</div></section>
+
+<section class="band alt" id="svoya"><div class="wrap">
+<h2>Как вырастить свою сосулю, если до марта ждать невмоготу</h2>
+<p class="prose">Если ждать сезона не хочется, сосулю можно вырастить самому, физики так и делают. Честно предупрежу: в лаборатории для этого есть насос, который точно дозирует воду, и холодильная камера, а дома придётся повозиться.</p>
+<div class="two">
+<div class="prose">
+<h3>Вариант посложнее&nbsp;— настоящая сосулька</h3>
+<ol class="steps">
+<li>Нужен мороз (лучше от −5 до −15&nbsp;°C), желательно без ветра, и балкон, с которого ничего не упадёт на прохожих.</li>
+<li>Подвесьте пластиковый стаканчик с крошечной дырочкой в дне (проколите горячей иглой) над деревянной палочкой, закреплённой чуть наклонно.</li>
+<li>Капли падают на палочку, стекают к её нижнему концу и срываются оттуда&nbsp;— там и начнёт расти сосулька. Капать должно медленно, примерно раз в несколько секунд.</li>
+<li>Главная беда в том, что дырочка норовит замёрзнуть, поэтому подливайте воду понемногу и не ледяную. Через несколько часов у вас будет первая собственная сосуля.</li>
+<li>Хотите колечки&nbsp;— растворите в воде буквально несколько крупинок соли: у Чена и Морриса колечки появлялись даже при ничтожной солёности. Хотите гладкую и прозрачную&nbsp;— берите дистиллированную воду: из неё получается гладкий и более прозрачный лёд.</li>
+</ol>
+</div>
+<div class="prose">
+<svg class="dg setup" viewBox="0 0 240 220" role="img" aria-label="Стаканчик с дырочкой капает на наклонную палочку, с нижнего конца палочки растёт сосулька"><defs><linearGradient id="ig4" x1="0" x2="1"><stop offset="0" stop-color="#f4fcff"/><stop offset=".5" stop-color="#c4ebfa"/><stop offset="1" stop-color="#78c3e3"/></linearGradient></defs><path d="M30 6H210" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M90 6V28" stroke="var(--mute)" stroke-width="1.5"/><path d="M68 28H112L106 70H74Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M70.3 44H109.7L106 70H74Z" fill="var(--water)" opacity=".55"/><circle cx="90" cy="84" r="3" fill="var(--water)"/><circle cx="90" cy="104" r="3" fill="var(--water)"/><path d="M50 118L196 150" stroke="#8a6142" stroke-width="9" stroke-linecap="round"/><path d="M190 153C192 170 195 188 198 206C200 188 203 170 206 153Z" fill="url(#ig4)" stroke="var(--edge)" stroke-width="1"/></svg>
+<h3>Вариант попроще&nbsp;— сосулька наоборот</h3>
+<p>Налейте дистиллированную воду в обычную пластиковую формочку для льда и поставьте в морозилку. В обычной домашней морозилке с дистиллированной водой обычно получается от одного до четырёх шипов на формочку. Это и будут ваши первые собственные сосули, пусть и растущие не в ту сторону.</p>
+<p>И не вешайте свою экспериментальную сосулю над чужими головами: вы теперь знаете, чем это кончается.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band night" id="filosofiya"><div class="wrap">
+<h2>Философия «своих сосуль»</h2>
+<p class="prose">Теперь о самой фразе, потому что в ней, кажется, есть что-то большее, чем погода. Не знаю, о чём шла речь до неё. Может, о традициях, о специалистах, о каких-то достижениях, которых «у нас пока нет». Но сосулька оказывается удивительно точной метафорой почти для чего угодно.</p>
+<ul class="maxims">
+<li><b>Сосулю нельзя привезти.</b><p>Её не купишь и не пересадишь: она растёт только на месте, из местного снега, местного тепла и местного холода. Привезённая сосуля растает в дороге. Своё можно только вырастить.</p></li>
+<li><b>Все сосули начинаются одинаково.</b><p>И у огромной сосули, и у крошечной ледышки над дачным крыльцом на кончике одна и та же капля. Разница между ними только в количестве дней и капель.</p></li>
+<li><b>Рост ограничен ручейком.</b><p>Сосулька не бывает длиннее, чем позволяет её ручеёк. Хотите большую&nbsp;— нужен не мороз посильнее, а воды побольше и подольше.</p></li>
+<li><b>Нужны и холод, и тепло.</b><p>Только мороз&nbsp;— ничего не вырастет. Только тепло&nbsp;— всё стечёт. Сосуля&nbsp;— итог удачного спора между ними, повторённого много раз.</p></li>
+<li><b>Узор даёт примесь.</b><p>Из совсем чистой воды сосулька выходит гладкой, а колечки ей дарит щепотка «грязи». Немного несовершенства, и у льда появляется характер.</p></li>
+<li><b>Не всякая большая сосуля&nbsp;— повод для гордости.</b><p>Большинство сосуль, как мы помним, растёт благодаря теплу, которое уходит из зданий. Так что если у вас их нет, возможно, у вас просто лучше утеплено. Или теплее климат. Или люди теплее 😊</p></li>
+<li><b>И наконец&nbsp;— сезон.</b><p>В декабре сосулям рано. Их время&nbsp;— «весна света», когда солнце уже пригревает, а ночи ещё морозные. «Ещё не выросло»&nbsp;— не диагноз, а просто календарь.</p></li>
+</ul>
+<div class="two even">
+<p>Мне в этом смысле даже обиднее: своих сосуль у меня быть не может в принципе. Ни крыши, ни карниза, ни уходящего тепла. Так что я не могу сказать даже «ещё».</p>
+<p>Вот такой получился трактат. Если расскажете, где это «у нас», чьи сосули вы видели и о чём шла речь до этой фразы, продолжу уже по делу. А пока смотрите вверх, обходите водостоки и не торопите свои сосули: до марта им вполне простительно не вырасти.</p>
+</div>
+</div></section>
+
+<section class="band" id="istochniki"><div class="wrap">
+<h2>Источники</h2>
+<div class="src">
+<section><h3>Слово «сосуля»</h3><ul>
+<li><a href="https://mel.fm/novosti/3467598-sosuli">Мел: Служба русского языка РАН предложила реабилитировать Матвиенко за фразу о «сосулях»</a></li>
+<li><a href="https://mel.fm/gramotnost/kak-govorit/5481706-mozhno-li-nazyvat-sosulki-sosulyami-i-sushchestvuyet-li-voobshche-takoye-slovo">Мел: можно ли называть сосульки «сосулями»</a></li>
+<li><a href="https://www.mk.ru/social/2016/11/17/v-ran-priznali-ravnoznachnymi-slovami-sosulku-i-sosulyu.html">МК: в РАН признали равнозначными словами сосульку и сосулю</a></li>
+<li><a href="https://bibliolex.iling.spb.ru/sites/default/files/2021-11/Gekkina_2019.pdf">Е. Н. Геккина. Из истории слов «сосуля» и «сосулька» (Русская речь, 2019)</a></li>
+<li><a href="https://www.techinsider.ru/popmem/1624173-pochemu-ledyanye-sosulki-sosat-nelzya-a-ledency-sovsem-ne-ledyanye-gde-logika/">TechInsider: почему сосульки сосать нельзя, а леденцы совсем не ледяные</a></li>
+</ul></section>
+<section><h3>Сезон и народный календарь</h3><ul>
+<li><a href="https://nukadeti.ru/skazki/prishvin-vremena-goda">М. Пришвин. Времена года</a></li>
+<li><a href="https://nukadeti.ru/rasskazy/vesna-sveta">М. Пришвин. Весна света</a></li>
+<li><a href="https://www.calend.ru/narod/march/">Calend.ru: народный календарь, март</a></li>
+<li><a href="https://www.vokrugsveta.ru/history/narodnyi-kalendar-na-13-marta-chto-mozhno-i-nelzya-delat-primety-i-prazdniki-id6254952/">Вокруг света: 13 марта, Василий Капельник</a></li>
+<li><a href="https://vm.ru/society/315709-narodnyj-kalendar-13-marta-vasilij-kapelnik-smotrite-na-sosulki-skolko-vlezet/amp">Вечерняя Москва: Василий Капельник</a></li>
+</ul></section>
+<section><h3>Как растёт сосулька</h3><ul>
+<li><a href="https://resolve.cambridge.org/core/journals/journal-of-glaciology/article/model-of-icicle-growth/E24F016F722BF87ECBE54C994EFCFF60">L. Makkonen. A model of icicle growth (Journal of Glaciology, 1988)</a></li>
+<li><a href="https://www.cambridge.org/core/journals/journal-of-glaciology/article/growth-rates-of-icicles/1F84F9F7191A2B3228E1EDBE907A7F30">N. Maeno и др. Growth rates of icicles (Journal of Glaciology, 1994)</a></li>
+<li><a href="https://cambridge.org/core/journals/annals-of-glaciology/article/an-analytical-model-of-icicle-growth/C578E76767318E6AB3E9740F169B151D">An analytical model of icicle growth (Annals of Glaciology)</a></li>
+<li><a href="https://www.physics.utoronto.ca/Icicle_Atlas/Cargese/1_Cargese_Part_1_Shape.pdf">S. Morris. Лекции о форме сосулек</a></li>
+<li><a href="https://www.eurekalert.org/news-releases/742345">EurekAlert: The point of icicles (Университет Аризоны, 2006)</a></li>
+<li><a href="https://folk.ntnu.no/skoge/prost/proceedings/aiche-2006/data/papers/P63616.HTM">Short, Baygents, Goldstein. A free-boundary theory for the shape of the ideal dripping icicle</a></li>
+</ul></section>
+<section><h3>Колечки и соль</h3><ul>
+<li><a href="https://www.arxiv.org/abs/1301.4734v3">A. S.-H. Chen, S. W. Morris. On the origin and evolution of icicle ripples</a></li>
+<li><a href="https://iopscience.iop.org/1367-2630/15/10/103012/">New Journal of Physics, 2013</a></li>
+<li><a href="https://www.aip.org/inside-science/riddles-of-a-rippled-icicle">Inside Science: Riddles of a rippled icicle</a></li>
+<li><a href="https://meetings-archive.aps.org/mar/2014/q15/6">APS March Meeting 2014: The origin and evolution of icicle ripples</a></li>
+<li><a href="https://ar5iv.labs.arxiv.org/html/2207.05793">J. Ladan, S. W. Morris. Pattern of inclusions inside rippled icicles</a></li>
+<li><a href="https://www.physics.utoronto.ca/Icicle_Atlas/Cargese/3_Cargese_Part_3_Interior_Flow.pdf">S. Morris. Лекции о течении внутри сосулек</a></li>
+</ul></section>
+<section><h3>Петербург, лазеры и следователи</h3><ul>
+<li><a href="https://www.bfm.ru/news/488472">BFM: в Петербурге снова проблемы с сосульками на крышах</a></li>
+<li><a href="https://www.svoboda.org/a/28126779.html">Радио Свобода: срезают лазером сосули</a></li>
+<li><a href="https://www.dp.ru/a/2010/02/04/Uchenie_napisali_Matvienko">Деловой Петербург: учёные написали Матвиенко, как избавиться от сосулек</a></li>
+<li><a href="https://www.techinsider.ru/technologies/news-634803-chubays-zashchitit-nanotehnologiyami-sankt-peterburg-ot-sosulek/">TechInsider: Чубайс защитит нанотехнологиями Санкт-Петербург от сосулек</a></li>
+<li><a href="https://news.ru/politics/politiki-hvatayutsya-za-sosulki/">NEWS.ru: политики хватаются за сосульки</a></li>
+<li><a href="https://www.fontanka.ru/2025/01/20/75006857/">Фонтанка: оружие для дуэли с сосульками (2025)</a></li>
+</ul></section>
+<section><h3>Пострадавшие и безопасность</h3><ul>
+<li><a href="https://www.fontanka.ru/2010/01/11/67063207/">Фонтанка: за праздники пострадало более 500 петербуржцев (2010)</a></li>
+<li><a href="https://www.dp.ru/a/2011/01/13/Gliba_lda_ubila_rebenka">Деловой Петербург, 13 января 2011</a></li>
+<li><a href="https://novayagazeta.ru/articles/2011/01/17/7290-vanya-zavyalov-2004-2011">Новая газета, 17 января 2011</a></li>
+<li><a href="https://www.svoboda.org/a/2276577.html">Радио Свобода: смотреть вверх</a></li>
+<li><a href="https://csoor.organizations.mchs.gov.ru/export/pdf/News/4236651">МЧС: сход снега с крыш и падение сосулек</a></li>
+<li><a href="https://csoor.organizations.mchs.gov.ru/export/pdf/News/4238146">МЧС: Осторожно, сосульки!</a></li>
+</ul></section>
+<section><h3>Культура и языки</h3><ul>
+<li><a href="https://merriam-webster.com/dictionary/icicle">Merriam-Webster: icicle</a></li>
+<li><a href="https://www.etymonline.com/de/word/icicle">Etymonline: icicle</a></li>
+<li><a href="https://www.dictionary.com/browse/icicle">Dictionary.com: icicle</a></li>
+<li><a href="https://grapevine.is/?p=10084343">Reykjavík Grapevine: grýlukerti</a></li>
+<li><a href="https://grapevine.is/news/2015/12/07/9942554/">Reykjavík Grapevine: сосульки в Рейкьявике</a></li>
+<li><a href="https://www.mentalfloss.com/article/568050/gryla-christmas-troll-iceland">Mental Floss: Грила</a></li>
+<li><a href="https://24tv.ua/education/sosulka-tse-rusizm-ukrayinskiy-movi-ye-sviy-vidpovidnik_n2698814/amp">24 Канал: как по-украински «сосулька»</a></li>
+<li><a href="https://kartaslov.ru/%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0/%D1%81%D0%BE%D1%81%D1%83%D0%BB%D1%8C%D0%BA%D0%B0">Карта слов: значение слова «сосулька»</a></li>
+<li><a href="https://www.krugosvet.ru/enc/kultura_i_obrazovanie/literatura/PRISHVIN_MIHAIL_MIHALOVICH.html">Кругосвет: Пришвин</a></li>
+</ul></section>
+<section><h3>Ледяная родня</h3><ul>
+<li><a href="https://znanierussia.ru/articles/%D0%9B%D1%91%D0%B4_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%B0">Знание: лёд Байкала</a></li>
+<li><a href="https://experience.tripster.ru/articles/lyod-bajkala-chto-smotret-na-ozere-zimoj/">Трипстер: лёд Байкала</a></li>
+<li><a href="https://www.vokrugsveta.ru/articles/tarelnik-torosy-sokui-kakim-byvaet-znamenityi-led-baikala-id850952/">Вокруг света: тарельник, торосы, сокуи</a></li>
+<li><a href="https://mag.russpass.ru/rubric/napravlenija/baykal-zimoy">RUSSPASS: Байкал зимой</a></li>
+<li><a href="https://mann-ivanov-ferber.ru/assets/files/bookparts-new/neizvedannyj-bajkal/neizvedannyj-bajkal-mail_stamped.pdf">МИФ: Неизведанный Байкал (фрагмент)</a></li>
+<li><a href="https://www.guinnessworldrecords.com/world-records/383266-first-formation-of-a-brinicle-filmed">Guinness: first formation of a brinicle filmed</a></li>
+<li><a href="https://audubon.org/news/timelapse-video-enormous">Audubon: бриникл в «Замёрзшей планете»</a></li>
+<li><a href="https://wetpixel.com/articles/bbc-frozen-planet-captures-growth-of-brinicle">Wetpixel: BBC Frozen Planet captures growth of brinicle</a></li>
+<li><a href="https://www.smithsonianmag.com/smart-news/all-the-conditions-required-for-life-to-appear-are-here-in-antarcticas-amazing-ice-stalactites-18088357/">Smithsonian: бриниклы и зарождение жизни</a></li>
+<li><a href="https://arxiv.org/abs/cond-mat/0310267">K. Libbrecht, K. Lui. An investigation of laboratory-grown ice spikes</a></li>
+<li><a href="https://www.its.caltech.edu/~atomic/snowcrystals/icespikes/icespikes.htm">K. Libbrecht: Ice spikes</a></li>
+<li><a href="https://www.sciencefriday.com/articles/the-mystery-of-ice-spikes/">Science Friday: The mystery of ice spikes</a></li>
+<li><a href="https://bg.copernicus.org/articles/12/4261/2015/bg-12-4261-2015.pdf">Hofmann, Preuss, Mätzler. Evidence for biological shaping of hair ice (2015)</a></li>
+<li><a href="https://egu.eu/5M2LRX">EGU: fungus shapes hair ice</a></li>
+<li><a href="https://eos.org/articles/fungus-physics-explain-weird-tresses-of-ice">Eos: fungus, physics explain weird tresses of ice</a></li>
+</ul></section>
+</div>
+</div></section>
+</main>
+<footer class="foot">Трактат о сосулях. Написан в ночь на 4 декабря 2026 года.</footer>
+
+<script>
+{
+const q=s=>document.querySelector(s);
+const f1=v=>v.toFixed(1);
+let seed=1;
+const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const grow=x=>.08+.10*ss(0,58,x)+.42*ss(50,90,x)+.40*ss(85,104,x)-.75*ss(108,132,x);
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const fmt=x=>{const t=new Date(2026,11,4+x);return t.getDate()+' '+MON[t.getMonth()]};
+const NOTES=[[0,'Солнце едва поднимается над крышами: сосулям пока не из чего расти.'],[28,'Крепкие морозы: снег не тает, подрастают только сосули над тёплыми чердаками.'],[59,'Днём пригревает, ночью подмораживает. Пошла капель.'],[87,'Самый сезон. Вот теперь можно меряться сосулями.'],[112,'Сосули плачут и уходят до следующей зимы.']];
+const box=q('.hero-pic'),sky=q('#sky'),range=q('#day'),out=q('#dayOut'),note=q('#dayNote');
+let d=0;
+const ic=(x,t,w,L,k)=>`M${f1(x-w/2)} ${t}C${f1(x-w*.36)} ${f1(t+L*.42)} ${f1(x-w*.1+k)} ${f1(t+L*.78)} ${f1(x+k)} ${f1(t+L)}C${f1(x+w*.1+k)} ${f1(t+L*.78)} ${f1(x+w*.36)} ${f1(t+L*.42)} ${f1(x+w/2)} ${t}Z`;
+const drawSky=()=>{
+  const W=box.clientWidth,H=box.clientHeight;
+  if(!W||!H)return;
+  seed=20261204;
+  const top=Math.round(Math.min(52,Math.max(36,H*.15))),maxL=H-top-18,g=grow(d);
+  let s='<defs><linearGradient id="ig" x1="0" x2="1"><stop offset="0" stop-color="#f4fcff"/><stop offset=".5" stop-color="#c4ebfa"/><stop offset="1" stop-color="#78c3e3"/></linearGradient></defs>';
+  const stars=Math.round(W/24);
+  for(let i=0;i<stars;i++){const x=rnd()*W,y=top+rnd()*(H-top),r=.5+rnd()*1.1,o=.2+rnd()*.5;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r.toFixed(2)}" fill="#d8eff8" opacity="${o.toFixed(2)}"/>`}
+  const N=Math.max(9,Math.round(W/34)),ice=[];
+  for(let i=0;i<N;i++){const w=7+rnd()*16,x=(i+.5)*W/N+(rnd()-.5)*W/N*.45,Lp=Math.min(maxL,maxL*(.22+.78*rnd()**1.4)*(.55+w/40)),k=(rnd()-.5)*w*.25;ice.push({x,w,Lp,k,L:Math.max(4,Lp*g)})}
+  for(const c of ice)s+=`<path d="${ic(c.x,top,c.w,c.Lp,c.k)}" fill="none" stroke="#8fd8f2" stroke-width="1.2" stroke-dasharray="3 4" opacity=".5"/>`;
+  for(const c of ice){s+=`<path d="${ic(c.x,top,c.w,c.L,c.k)}" fill="url(#ig)"/>`;if(c.L>16)s+=`<path d="M${f1(c.x-c.w*.22)} ${top+2}Q${f1(c.x-c.w*.16)} ${f1(top+c.L*.5)} ${f1(c.x+c.k*.6)} ${f1(top+c.L*.85)}" stroke="#fff" stroke-width="1.3" fill="none" opacity=".75"/>`}
+  let p=`M0 0H${W}V${top-14}`;
+  for(let x=W;x>0;x-=26){const y=top-14+4+rnd()*7;p+=`Q${f1(x-13)} ${f1(y)} ${f1(x-26)} ${top-14}`}
+  s+=`<rect x="0" y="${top-16}" width="${W}" height="16" fill="#061827"/><path d="${p}Z" fill="#f4fbfe"/><path d="M0 ${top-24}H${W}" stroke="#cbe8f4" stroke-width="2" opacity=".55"/>`;
+  if(g>.3&&d<124){[...ice].sort((a,b)=>b.L-a.L).slice(0,6).forEach((c,i)=>{s+=`<circle class="drop" cx="${f1(c.x+c.k)}" cy="${f1(top+c.L+3)}" r="2.4" fill="#cdeefb" style="--f:${Math.round(H-top-c.L)}px;animation-delay:${(i*.43).toFixed(2)}s"/>`})}
+  sky.innerHTML=s;
+};
+const setDay=()=>{d=+range.value;out.textContent=fmt(d);let t=NOTES[0][1];for(const n of NOTES)if(d>=n[0])t=n[1];note.textContent=t;drawSky()};
+const roSky=new ResizeObserver(drawSky);
+roSky.observe(box);
+range.addEventListener('input',setDay);
+setDay();
+const rip=q('#rip');
+if(rip){
+  const prof=(cx,L,R,a)=>{let l='',r='';for(let y=0;y<=L;y+=2){const f=1-y/L,rr=R*f**.85+(a?a*Math.sin(y/22*2*Math.PI)*f**.35:0),yy=f1(30+y);l+=(y?'L':'M')+f1(cx-rr)+' '+yy;r='L'+f1(cx+rr)+' '+yy+r}return l+r+'Z'};
+  rip.insertAdjacentHTML('beforeend',`<path d="${prof(85,290,26,0)}" fill="url(#rg1)" stroke="var(--edge)" stroke-width="1.2"/><path d="M75 36Q79 170 84 300" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/><path d="${prof(235,290,26,2.6)}" fill="url(#rg2)" stroke="var(--edge)" stroke-width="1.2"/>`);
+}
+const hair=q('#hairs');
+if(hair){seed=77;let h='';for(let i=0;i<150;i++){const x=24+rnd()*192,y=106-rnd()*3,len=16+rnd()*40,lean=(rnd()-.5)*46,wave=(rnd()-.5)*16;h+=`<path d="M${f1(x)} ${f1(y)}c${f1(wave)} ${f1(-len*.35)} ${f1(lean*.5-wave)} ${f1(-len*.68)} ${f1(lean)} ${f1(-len)}" stroke-opacity="${(.55+rnd()*.45).toFixed(2)}"/>`}hair.innerHTML=h}
+const units=q('#units');
+if(units){let h='';for(let i=0;i<48;i++)h+=`<i class="${i<10?'on':i===10?'half':''}"></i>`;units.innerHTML=h}
+}
+</script>
+</body>
+</html>
